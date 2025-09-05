@@ -1,0 +1,138 @@
+:root {
+  --bg:#EFF8FD;
+  --card:#fff;
+  --text:#09090B;
+  --muted:#888;
+  --brand:#6CC2F8;
+  --border:#CECECE;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; font-family:"Ubuntu Mono", monospace }
+
+body {
+  display:flex;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+}
+
+aside.sidebar {
+  width:60px;
+  background:#fff;
+  border-right:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  align-items:center;
+  padding:1rem 0;
+}
+
+.user-avatar {
+  position:relative;
+}
+
+.user-avatar img {
+  width:40px; height:40px;
+  border-radius:50%;
+  cursor:pointer;
+}
+
+.user-menu {
+  display:none;
+  position:absolute;
+  bottom:50px;
+  left:-50px;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:.5rem;
+  min-width:150px;
+  box-shadow:0 4px 12px rgba(0,0,0,.1);
+}
+
+.user-menu a {
+  display:block;
+  padding:6px;
+  color:var(--text);
+  text-decoration:none;
+}
+
+.user-menu a:hover { background:#eee }
+
+main {
+  flex:1;
+  padding:1rem;
+}
+
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:1rem;
+}
+
+.search {
+  display:flex;
+  gap:.5rem;
+  transition:.3s;
+}
+
+.search input {
+  width:0;
+  opacity:0;
+  padding:6px;
+  border:1px solid var(--border);
+  border-radius:6px;
+  transition:.3s;
+}
+
+.search.active input {
+  width:200px;
+  opacity:1;
+}
+
+.board {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1rem;
+}
+
+.column {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:1rem;
+}
+
+.task {
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:.8rem;
+  margin-bottom:.8rem;
+  box-shadow:0 2px 6px rgba(0,0,0,.05);
+}
+
+/* Modal */
+.modal {
+  display:none;
+  position:fixed;
+  top:0; left:0; right:0; bottom:0;
+  background:rgba(0,0,0,.4);
+  justify-content:center;
+  align-items:center;
+}
+
+.modal-content {
+  background:#fff;
+  padding:1rem;
+  border-radius:12px;
+  width:300px;
+  position:relative;
+}
+
+.modal-content .close {
+  position:absolute;
+  top:10px; right:10px;
+  cursor:pointer;
+}
